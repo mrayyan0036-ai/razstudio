@@ -1,0 +1,359 @@
+<!-- Save this file as index.html and open in your browser -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RAZ Studio — HUZUN_p8r</title>
+  <meta name="description" content="RAZ Studio — Original Hinglish songs, songwriting, vocal features, reviews & bookings." />
+  <style>
+    :root{
+      --bg-1:#041026;
+      --bg-2:#081832;
+      --card:#0f1724;
+      --accent:#1e90ff;
+      --muted:#9aa7c0;
+      --glass:rgba(255,255,255,0.04);
+      --accent-2:#06b6d4;
+      --neon: rgba(0,242,254,0.12);
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      color:#eef2ff;
+      background: linear-gradient(180deg,var(--bg-1),var(--bg-2));
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* rain background container */
+    .bg-wrap{
+      position:fixed; inset:0; z-index:0; overflow:hidden;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(6,24,48,0.35), transparent 10%),
+                  linear-gradient(180deg, rgba(2,6,23,0.35), rgba(2,6,23,0.6));
+      pointer-events:none;
+    }
+    /* subtle moving clouds layer */
+    .clouds{
+      position:absolute; inset:0; background-image:
+        linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0));
+      opacity:0.6; mix-blend-mode:overlay;
+      animation: float 40s linear infinite;
+      background-repeat:repeat-x;
+      background-size: 1600px 600px;
+      background-image: url('https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1600&q=60');
+      filter: blur(6px) saturate(80%);
+    }
+    @keyframes float { from { transform: translateX(0);} to { transform: translateX(-30%);} }
+
+    /* rain effect (CSS pseudo raindrops) */
+    .rain{
+      position:absolute; inset:0; z-index:0; pointer-events:none;
+      background-image: linear-gradient(0deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 2px 20px;
+      opacity:0.08;
+      animation: rainMove 0.6s linear infinite;
+      mix-blend-mode: overlay;
+    }
+    @keyframes rainMove { from { background-position: 0 0; } to { background-position: -200px 400px; } }
+
+    /* page wrapper */
+    .wrap{
+      position:relative;
+      z-index:5;
+      max-width:var(--maxw);
+      margin:24px auto;
+      padding:18px;
+    }
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,#0ea5a6,#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:800;color:white;font-size:20px}
+    .brand h1{margin:0;font-size:18px}
+    .brand p{margin:2px 0 0;color:var(--muted);font-size:13px}
+    nav{display:flex;gap:10px}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px;transition:all .18s}
+    nav a:hover{color:#fff;background:rgba(255,255,255,0.02)}
+    nav a.active{color:#fff;background:rgba(255,255,255,0.03)}
+    .hero{
+      margin-top:16px;
+      display:grid;
+      grid-template-columns:1fr 380px;
+      gap:20px;
+      align-items:start;
+    }
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:12px;padding:18px;box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    .lead{font-size:18px;margin:0 0 12px}
+    .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .btn{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#021224;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700;box-shadow:0 6px 18px rgba(30,144,255,0.12)}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:10px 12px;border-radius:8px;text-decoration:none}
+    iframe{width:100%;border-radius:8px;border:0}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+    .service{padding:14px;border-radius:10px;min-height:120px}
+    .reviews{margin-top:18px}
+    .review{background:var(--glass);padding:12px;border-radius:10px;margin-bottom:10px;color:#cfe9ff}
+    form{display:grid;gap:10px}
+    input,textarea,select{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:12px;border-radius:8px;color:#fff}
+    label{font-size:13px;color:var(--muted)}
+    footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center;padding:22px 10px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .pricing{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+    .price{flex:1;min-width:220px;padding:16px;border-radius:10px}
+    .hidden{display:none}
+    .admin{background:linear-gradient(90deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:12px;border-radius:10px}
+    /* Quick Book full width card */
+    #quickbook{margin:22px 0;padding:26px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 8px 30px rgba(2,6,23,0.5)}
+    #quickbook h2{text-align:center;margin:0 0 12px}
+    #quickbook form{max-width:640px;margin:0 auto}
+    /* small screens */
+    @media(max-width:980px){
+      .hero{grid-template-columns:1fr;gap:12px}
+      nav{display:none}
+      .services{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <!-- animated rain + clouds layers -->
+  <div class="bg-wrap">
+    <div class="clouds" aria-hidden="true"></div>
+    <div class="rain" aria-hidden="true"></div>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">RAZ</div>
+        <div>
+          <h1>RAZ Studio <small style="color:var(--muted);font-size:12px">by HUZUN_p8r</small></h1>
+          <p>Original Hinglish songs • Songwriting • Vocal Features • Lyric Videos</p>
+        </div>
+      </div>
+
+      <nav id="mainNav">
+        <a href="#home" data-section="home" class="active">Home</a>
+        <a href="#services" data-section="services">Services</a>
+        <a href="#pricing" data-section="pricing">Pricing</a>
+        <a href="#portfolio" data-section="portfolio">Portfolio</a>
+        <a href="#reviews" data-section="reviews">Reviews</a>
+        <a href="#contact" data-section="contact">Contact</a>
+        <a href="#faq" data-section="faq">FAQ</a>
+      </nav>
+    </header>
+
+    <main id="content">
+      <!-- HOME -->
+      <section id="home" class="card" style="margin-top:16px">
+        <div class="hero">
+          <div>
+            <p class="lead">Book a song, get a vocal feature, or request a custom lyric — all delivered with a raw, human touch. Share your story and let music do the rest.</p>
+            <p style="color:var(--muted)">I create original emotional Hinglish songs, sing features, make lyric videos and consult on releases. If you want an honest song — send your story.</p>
+
+            <div style="margin-top:12px">
+              <strong>How it works</strong>
+              <ol style="color:var(--muted)">
+                <li>Contact via the form or email (<strong>mrayyan00302@gmail.com</strong>).</li>
+                <li>Choose service & provide references (links, mood, timeline).</li>
+                <li>Approve demo → Receive final WAV/MP3 + video files.</li>
+              </ol>
+            </div>
+
+            <div class="cta">
+              <a class="btn" href="mailto:mrayyan00302@gmail.com?subject=Booking%20Request">Contact via Email</a>
+              <a class="ghost" href="https://www.youtube.com/@HUZUN-p8r" target="_blank">🎧 YouTube</a>
+              <a class="ghost" href="https://www.fiverr.com/rayyanali728" target="_blank">💼 Fiverr</a>
+            </div>
+
+            <div style="margin-top:18px">
+              <strong>Latest Release (Preview)</strong>
+              <div style="margin-top:10px">
+                <iframe width="100%" height="220" src="https://www.youtube.com/embed/?listType=user_uploads&list=HUZUN-p8r" title="RAZ Studio" allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
+
+          <!-- compact promo card on the right (kept but non-essential) -->
+          <aside class="card" style="min-width:300px;max-width:360px;">
+            <h3 style="margin-top:0">Why RAZ Studio</h3>
+            <p style="color:var(--muted)">Human, raw, emotional — studio-style delivery with indie vibe. Quick demos and fast turnaround.</p>
+            <p style="margin-top:8px"><strong>Contact</strong><br><a class="ghost" style="display:inline-block;margin-top:8px" href="mailto:mrayyan00302@gmail.com">Email</a></p>
+            <div style="margin-top:10px">
+              <small style="color:var(--muted)">Follow</small><br>
+              <a class="ghost" href="https://www.youtube.com/@HUZUN-p8r" target="_blank">YouTube</a>
+              <a class="ghost" href="https://www.fiverr.com/rayyanali728" target="_blank">Fiverr</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- QUICK BOOK (moved below hero, full width centered) -->
+      <section id="quickbook" class="card">
+        <h2 style="margin-top:0;text-align:center">Quick Booking / Contact</h2>
+        <p style="text-align:center;color:var(--muted);margin-top:6px">Fill the form — I usually reply within 24–72 hours.</p>
+        <form id="quickForm" style="max-width:700px;margin:16px auto 0">
+          <label>Name</label>
+          <input id="qname" placeholder="Your name" required>
+          <label>Email</label>
+          <input id="qemail" type="email" placeholder="you@example.com" required>
+          <label>Service</label>
+          <select id="qservice">
+            <option>Songwriting (lyrics)</option>
+            <option>Vocal Feature (female/male)</option>
+            <option>Lyric Video / SRT</option>
+            <option>Mixing & Mastering</option>
+            <option>Review / Coaching</option>
+          </select>
+          <label>Brief / Links</label>
+          <textarea id="qdetails" rows="4" placeholder="Short idea, YouTube link, mood, timeline"></textarea>
+          <div style="text-align:center;margin-top:10px">
+            <button type="button" class="btn" onclick="sendQuick()">Send Request</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- SERVICES -->
+      <section id="services" class="card hidden">
+        <h2 style="margin-top:0">Services</h2>
+        <div class="services">
+          <div class="service card"><h3>Songwriting</h3><p style="color:var(--muted)">Custom Hinglish lyrics, hooks & full song structure. 2 revisions included.</p></div>
+          <div class="service card"><h3>Vocal Feature</h3><p style="color:var(--muted)">Studio-style emotional vocals. Raw tone, feminine/male available.</p></div>
+          <div class="service card"><h3>Lyric Videos</h3><p style="color:var(--muted)">YouTube-ready lyric videos (SRT/LRC), big lyrics and cinematic backgrounds.</p></div>
+        </div>
+
+        <div style="margin-top:14px" class="grid-2">
+          <div class="card"><h3>Mixing & Mastering</h3><p style="color:var(--muted)">Coordinate with engineers for a polished master (stems provided).</p></div>
+          <div class="card"><h3>Coaching</h3><p style="color:var(--muted)">One-on-one feedback on songwriting and vocal performance.</p></div>
+        </div>
+      </section>
+
+      <!-- PRICING -->
+      <section id="pricing" class="card hidden">
+        <h2 style="margin-top:0">Pricing</h2>
+        <div class="pricing">
+          <div class="price card"><h3>Basic</h3><p style="color:var(--muted)">Lyrics only + 2 revisions</p><p style="font-weight:700">$30</p></div>
+          <div class="price card"><h3>Standard</h3><p style="color:var(--muted)">Lyrics + vocal demo + SRT</p><p style="font-weight:700">$80</p></div>
+          <div class="price card"><h3>Premium</h3><p style="color:var(--muted)">Full vocal feature + mastered stem + lyric video</p><p style="font-weight:700">$250</p></div>
+        </div>
+        <p style="color:var(--muted);margin-top:12px">Payments: Bank transfer / Payoneer / PayPal. 50% deposit for Standard & Premium.</p>
+      </section>
+
+      <!-- PORTFOLIO -->
+      <section id="portfolio" class="card hidden">
+        <h2 style="margin-top:0">Portfolio</h2>
+        <p style="color:var(--muted)">Selected works and demos (YouTube embeds).</p>
+        <div style="margin-top:12px">
+          <iframe width="100%" height="260" src="https://www.youtube.com/embed/?listType=user_uploads&list=HUZUN-p8r" title="RAZ Studio" allowfullscreen></iframe>
+        </div>
+      </section>
+
+      <!-- REVIEWS -->
+      <section id="reviews" class="card hidden">
+        <h2 style="margin-top:0">Client Reviews</h2>
+        <div class="review">"Amazing voice & emotion — felt every word." — A. Khan</div>
+        <div class="review">"Fast delivery, clear lyrics and beautiful mixing." — S. Mirza</div>
+        <div class="review">"Perfect for my short film — RAZ nailed the vibe." — FilmMaker</div>
+
+        <div style="margin-top:12px" class="card">
+          <h3 style="margin-top:0">Submit a Review</h3>
+          <form id="reviewForm">
+            <label>Name</label><input id="rname" placeholder="Your name">
+            <label>Review</label><textarea id="rtext" rows="3"></textarea>
+            <div style="margin-top:8px"><button type="button" class="btn" onclick="submitReview()">Submit</button></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="card hidden">
+        <h2 style="margin-top:0">Contact & Booking</h2>
+        <p style="color:var(--muted)">For bookings email: <a href="mailto:mrayyan00302@gmail.com" style="color:#cfe9ff">mrayyan00302@gmail.com</a>. Or use the Quick Booking form above.</p>
+        <div style="margin-top:10px">
+          <a class="btn" href="mailto:mrayyan00302@gmail.com?subject=Booking Inquiry">Email Booking</a>
+          <a class="ghost" href="https://www.fiverr.com/rayyanali728" target="_blank">Hire on Fiverr</a>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="card hidden">
+        <h2 style="margin-top:0">FAQ</h2>
+        <p style="color:var(--muted)"><strong>Q:</strong> Delivery time?<br><strong>A:</strong> 3–10 days depending on package.</p>
+        <p style="color:var(--muted)"><strong>Q:</strong> Languages?<br><strong>A:</strong> Urdu/Hindi/English/Roman supported.</p>
+      </section>
+
+      <!-- ADMIN (hidden by default) -->
+      <section id="admin" class="card hidden">
+        <h2 style="margin-top:0">Admin (Local Preview)</h2>
+        <div class="grid-2">
+          <div class="admin">
+            <h4>Add Review (Preview)</h4>
+            <input id="arname" placeholder="Name"><textarea id="artext" rows="2" placeholder="Review text"></textarea>
+            <button class="btn" onclick="addReview()">Add Review</button>
+          </div>
+          <div class="admin">
+            <h4>Manage Services</h4>
+            <p style="color:var(--muted)">Edit services directly in the HTML or request edits.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year"></span> RAZ Studio • Email: <a href="mailto:mrayyan00302@gmail.com" style="color:#cfe9ff;text-decoration:none">mrayyan00302@gmail.com</a> • <a href="https://www.fiverr.com/rayyanali728" target="_blank" style="color:#cfe9ff;text-decoration:none">Fiverr: @rayyanali728</a> • <a href="https://www.youtube.com/@HUZUN-p8r" target="_blank" style="color:#cfe9ff;text-decoration:none">YouTube: @HUZUN-p8r</a>
+    </footer>
+  </div>
+
+  <script>
+    // SPA navigation (show/hide sections)
+    const navLinks = document.querySelectorAll('nav a');
+    const sections = document.querySelectorAll('main section');
+    function showSection(name){
+      sections.forEach(s=>{
+        if(s.id === name) s.classList.remove('hidden');
+        else s.classList.add('hidden');
+      });
+      navLinks.forEach(a=> a.classList.toggle('active', a.dataset.section === name));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    navLinks.forEach(a => {
+      a.addEventListener('click', e => { e.preventDefault(); showSection(a.dataset.section); });
+    });
+    // default show home
+    showSection('home');
+    // footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Quick booking -> opens mail client with content
+    function sendQuick(){
+      const name = document.getElementById('qname').value || 'No name';
+      const email = document.getElementById('qemail').value || 'No email';
+      const service = document.getElementById('qservice').value || '';
+      const details = document.getElementById('qdetails').value || '';
+      const body = encodeURIComponent('Name: '+name + '\\nEmail: '+email + '\\nService: '+service + '\\nDetails: '+details);
+      window.location.href = 'mailto:mrayyan00302@gmail.com?subject=' + encodeURIComponent('Booking Request: ' + service) + '&body=' + body;
+    }
+
+    // Reviews
+    function submitReview(){
+      const n = document.getElementById('rname').value || 'Anonymous';
+      const t = document.getElementById('rtext').value || '';
+      if(!t.trim()){ alert('Please add a review text'); return; }
+      const div = document.createElement('div'); div.className = 'review'; div.textContent = '"' + t + '" — ' + n;
+      document.querySelector('#reviews').insertBefore(div, document.querySelector('#reviews').children[1]);
+      document.getElementById('rname').value = ''; document.getElementById('rtext').value = '';
+      alert('Thanks! Your review is added (local preview).');
+    }
+    function addReview(){
+      const n = document.getElementById('arname').value || 'Anonymous';
+      const t = document.getElementById('artext').value || '';
+      if(!t.trim()){ alert('Add text'); return; }
+      const div = document.createElement('div'); div.className = 'review'; div.textContent = '"' + t + '" — ' + n;
+      document.querySelector('#reviews').appendChild(div);
+      document.getElementById('arname').value = ''; document.getElementById('artext').value = '';
+      alert('Review added to preview.');
+    }
+  </script>
+</body>
+</html>
